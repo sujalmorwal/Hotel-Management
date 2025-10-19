@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Guests - Heaven Stay</title>
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>🏨 Heaven Stay</h2>
+      <nav>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/guests" class="active">Guests</a>
+        <a href="#">Bookings</a>
+        <a href="#">Suites</a>
+        <a href="#">Spa & Services</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div class="top-bar">
+        <div>
+          <h1>All Guests</h1>
+          <p>15/4/2025</p>
+        </div>
+        <button class="new-reservation">+ Add Guest</button>
+      </div>
+
+      <div class="booking-table">
+        <h2>Guest List</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Check-in</th>
+              <th>Check-out</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Sara Khan</td>
+              <td>sara@example.com</td>
+              <td>9876543210</td>
+              <td>14/4/2025</td>
+              <td>16/4/2025</td>
+              <td><span class="badge checked-in">Checked-In</span></td>
+            </tr>
+            <tr>
+              <td>Karan Mehta</td>
+              <td>karan@example.com</td>
+              <td>9867452310</td>
+              <td>12/4/2025</td>
+              <td>15/4/2025</td>
+              <td><span class="badge confirmed">Confirmed</span></td>
+            </tr>
+            <tr>
+              <td>Anjali Rao</td>
+              <td>anjali@example.com</td>
+              <td>9845312764</td>
+              <td>--</td>
+              <td>--</td>
+              <td><span class="badge new">Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

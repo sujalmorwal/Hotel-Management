@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HavenStay - Premium Hotel Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <%- include('partials/navbar') %>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your Perfect Stay Begins with HavenStay</h1>
+            <p>Book and manage your ideal accommodation with our premium hotel management system</p>
+            <a href="/register" class="btn btn-primary">Get Started Today</a>
+        </div>
+    </section>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+        <div class="search-bar">
+            <form class="search-form">
+                <div class="search-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" placeholder="Where are you going?">
+                </div>
+                <div class="search-group">
+                    <label for="check-in">Check-in</label>
+                    <input type="date" id="check-in">
+                </div>
+                <div class="search-group">
+                    <label for="check-out">Check-out</label>
+                    <input type="date" id="check-out">
+                </div>
+                <div class="search-group">
+                    <label for="guests">Guests</label>
+                    <select id="guests">
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5+">5+ Guests</option>
+                    </select>
+                </div>
+                <button class="btn search-btn">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Why Choose HavenStay?</h2>
+            <div class="feature-box">
+                <div class="feature">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>Easy Booking</h3>
+                    <p>Book your hotel rooms quickly and easily with our intuitive platform designed for seamless reservations.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-lock"></i>
+                    <h3>Secure Payments</h3>
+                    <p>We ensure safe and secure transactions with multiple payment options and enhanced security protocols.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-headset"></i>
+                    <h3>24/7 Support</h3>
+                    <p>Our dedicated team is here to assist you at any time of day or night to ensure you have the best experience.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-percent"></i>
+                    <h3>Exclusive Deals</h3>
+                    <p>Access special offers and discounts available only to HavenStay members for the best value stays.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About HavenStay</h2>
+            <p class="section-intro">HavenStay is a premium hotel management system that connects travelers with the best accommodations worldwide.</p>
+            
+            <div class="about-content">
+                <div class="about-card">
+                    <h3>Our Mission</h3>
+                    <p>To revolutionize the way people book and experience hotel stays by providing a user-friendly platform with exceptional service and value.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Our Promise</h3>
+                    <p>We promise to deliver the best rates, transparent policies, and a hassle-free booking experience every time you use HavenStay.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Our Network</h3>
+                    <p>With over 10,000 partner hotels across 100+ countries, we offer a wide range of options to suit every traveler's needs and preferences.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <p class="section-intro">Have questions or need assistance? We're here to help!</p>
+
+            <!-- Buttons for toggling between the forms -->
+            <div class="button-container">
+                <button id="contactBtn">Contact Us</button>
+                <button id="aboutBtn">About Us</button>
+            </div>
+
+            <!-- Forms container -->
+          <!-- Contact Form Section -->
+<div class="form-container" id="contactFormContainer" style="display:block;">
+    <h2>Contact Us</h2>
+       <!-- Add this message display section at the top of your form container -->
+    <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+        <div class="alert alert-error" style="color:red; margin:10px 0;">
+            <%= errorMessage %>
+        </div>
+    <% } %>
+    
+    <% if (typeof successMessage !== 'undefined' && successMessage) { %>
+        <div class="alert alert-success" style="color:green; margin:10px 0;">
+            <%= successMessage %>
+        </div>
+    <% } %>
+    <form action="/contact" method="POST">
+        <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" required>
+        </div>
+        <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+    </form>
+</div>
+
+            <div class="form-container" id="aboutFormContainer" style="display:none;">
+                <h2>About Us</h2>
+                <p>Here you can learn more about our services and company mission.</p>
+                <!-- About Us content, if any form or details go here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <%- include('partials/footer') %>
+
+    <!-- Scripts -->
+    <script src="/main.js"></script>
+    <script src="/js/contactFormToggle.js"></script>
+    
+
+</body>
+</html>

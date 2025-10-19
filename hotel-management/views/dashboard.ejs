@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Heaven Stay Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+
+<body>
+  <div class="dashboard">
+    <aside class="sidebar">
+      <h2>🏨 Heaven Stay</h2>
+      <nav>
+        <a href="#">Dashboard</a>
+        <a href="/guests">Guests</a>
+        <a href="#">Bookings</a>
+        <a href="#">Suites</a>
+        <a href="#">Spa & Services</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <div class="top-bar">
+        <div>
+          <h1>Welcome back, <%= username %>!</h1>
+          <p>15/4/2025</p>
+        </div>
+        <a href="/api/new-booking" class="new-reservation">+ New Booking</a>
+      </div>
+
+      <div class="cards">
+        <div class="card">Check In <strong>✅</strong></div>
+        <div class="card">Check Out <strong>❌</strong></div>
+        <div class="card">Bookings <strong>85%</strong></div>
+        <div class="card">Spa Visits <strong>120</strong></div>
+        <div class="card">Guest Rating <strong>4.7/5</strong></div>
+      </div>
+
+      <div class="booking-table">
+        <h2>Recent Guests</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Guest</th>
+              <th>Email</th>
+              <th>Suite</th>
+              <th>Check-in</th>
+              <th>Check-out</th>
+              <th>Service</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Amit Sharma</td>
+              <td>amit@example.com</td>
+              <td>102</td>
+              <td>13/4/2025</td>
+              <td>15/4/2025</td>
+              <td>Breakfast</td>
+              <td><span class="badge confirmed">Confirmed</span></td>
+            </tr>
+            <tr>
+              <td>Neha Verma</td>
+              <td>neha@example.com</td>
+              <td>205</td>
+              <td>12/4/2025</td>
+              <td>15/4/2025</td>
+              <td>Spa</td>
+              <td><span class="badge checked-in">Checked-In</span></td>
+            </tr>
+            <tr>
+              <td>Rahul Jain</td>
+              <td>rahul@example.com</td>
+              <td>305</td>
+              <td>--</td>
+              <td>--</td>
+              <td>--</td>
+              <td><span class="badge new">Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="charts">
+        <div class="chart">
+          <h3>Booking Trends</h3>
+          <img src="/images/trend.png" alt="Booking Trend Chart">
+        </div>
+        <div class="chart">
+          <h3>Most Booked Suites</h3>
+          <img src="/images/pie.png" alt="Suite Pie Chart">
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+
+</html>
